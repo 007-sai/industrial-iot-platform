@@ -32,6 +32,8 @@ async def security_headers(request: Request, call_next):
     "form-action 'self'; "
     "frame-ancestors 'none'"
 )
+    response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+    response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response
 SESSION_SECRET = os.getenv("SESSION_SECRET")
