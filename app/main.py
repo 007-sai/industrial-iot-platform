@@ -19,7 +19,11 @@ async def security_headers(request: Request, call_next):
     response = await call_next(request)
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
+    response.headers["Content-Security-Policy"] = (
+    "base-uri 'self'; "
+    "form-action 'self'; "
+    "frame-ancestors 'none'"
+)
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response
 SESSION_SECRET = os.getenv("SESSION_SECRET")
